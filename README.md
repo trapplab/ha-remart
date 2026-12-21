@@ -64,6 +64,8 @@ Unsplash and Pixabay photos are licensed by their photographers under the Unspla
 
 ## Drag & drop card
 
+<img src="docs/card.png" alt="RemArt Frame card: drop zone and the pictures stored on the Frame" width="507">
+
 The integration ships a dashboard card. Add it in the dashboard editor (*Add card → RemArt Frame*) or in YAML:
 
 ```yaml
