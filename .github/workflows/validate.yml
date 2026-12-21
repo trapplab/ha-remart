@@ -35,6 +35,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
       - run: uv venv --python 3.14 .venv
-      - run: uv pip install --python .venv/bin/python pytest-homeassistant-custom-component "samsungtvws[async,encrypted]==3.0.7" hassil home-assistant-intents gazetteer-matcher ruff
+      # Constrain deps to the Home Assistant release the test plugin pins, so
+      # new upstream releases (e.g. habluetooth) cannot break its fixtures.
+      - run: |
+          uv pip install --python .venv/bin/python --no-deps pytest-homeassistant-custom-component
+          HA_VERSION=$(.venv/bin/python -c "from importlib.metadata import requires; print(next(r.split('==')[1] for r in requires('pytest-homeassistant-custom-component') if r.startswith('homeassistant==')))")
+          uv pip install --python .venv/bin/python \
+            -c "https://raw.githubusercontent.com/home-assistant/core/$HA_VERSION/homeassistant/package_constraints.txt" \
+            pytest-homeassistant-custom-component "samsungtvws[async,encrypted]==3.0.7" hassil home-assistant-intents gazetteer-matcher ruff
       - run: .venv/bin/ruff check custom_components tests
       - run: .venv/bin/pytest
